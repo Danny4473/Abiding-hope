@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Future Goals · Abiding Hope Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #F8F4EE;
+  --ivory:    #EDE7DC;
+  --gold:     #C49A4A;
+  --gold-lt:  #E2C07A;
+  --gold-pale:#F5E8C8;
+  --teal:     #2A6E6A;
+  --teal-dk:  #1C4E4B;
+  --teal-xdk: #0E2E2B;
+  --ink:      #1A1A1A;
+  --muted:    #5A5A5A;
+  --border:   #D5C9BC;
+  --white:    #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(14,46,43,0.97); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(196,154,74,0.2);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 64px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
+  letter-spacing: 0.04em; color: var(--gold); text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.8rem;
+  letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-back {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.78rem;
+  letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
+}
+.nav-back:hover { color: var(--gold); }
+.nav-back svg { width: 14px; height: 14px; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(150deg, #0A1E1C 0%, #163530 40%, #1C4E4B 70%, #0E2B20 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 8rem 5% 5rem; position: relative; overflow: hidden;
+}
+
+/* Decorative arcs */
+.arc {
+  position: absolute; border-radius: 50%; border: 1px solid rgba(196,154,74,0.12); pointer-events: none;
+}
+.arc-1 { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.arc-2 { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-color: rgba(196,154,74,0.07); }
+.arc-3 { width: 300px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-color: rgba(196,154,74,0.05); }
+
+/* Floating particles */
+.particle {
+  position: absolute; border-radius: 50%; background: rgba(196,154,74,0.15);
+  animation: float linear infinite; pointer-events: none;
+}
+@keyframes float {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-120px) translateX(30px) rotate(360deg); opacity: 0; }
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem; position: relative;
+  display: flex; align-items: center; gap: 1rem; justify-content: center;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; width: 40px; height: 1px; background: rgba(196,154,74,0.5);
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 300; line-height: 1.0;
+  color: var(--white); position: relative;
+  opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+}
+.hero-title .line-gold { color: var(--gold-lt); font-style: italic; display: block; }
+.hero-title .line-outline {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.4); color: transparent;
+  display: block; font-size: 0.85em;
+}
+.hero-subtitle {
+  font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.55);
+  line-height: 1.85; max-width: 560px; margin: 2rem auto 3rem;
+  opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+}
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  color: rgba(255,255,255,0.3); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+  opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, rgba(196,154,74,0.7), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ── INTRO BAND ── */
+#intro {
+  background: var(--white);
+  padding: 5rem 5%;
+}
+.intro-inner {
+  max-width: 820px; margin: 0 auto; text-align: center;
+}
+.section-label {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 0.75rem; display: block;
+}
+.intro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--teal-dk);
+  line-height: 1.2; margin-bottom: 1rem;
+}
+.intro-title em { font-style: italic; }
+.divider-center {
+  width: 48px; height: 2px; margin: 1.25rem auto 2rem;
+  background: linear-gradient(to right, var(--gold), var(--gold-lt));
+}
+.intro-text { font-size: 1rem; line-height: 1.9; color: var(--muted); }
+
+/* ── GOALS GRID ── */
+#goals { background: var(--cream); padding: 5rem 5% 6rem; }
+.goals-inner { max-width: 1200px; margin: 0 auto; }
+.goals-header { text-align: center; margin-bottom: 4rem; }
+.goals-header .section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--teal-dk); line-height: 1.2;
+}
+.goals-header .section-title em { font-style: italic; }
+
+/* Cards in a 2-col grid */
+.goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+.goal-card {
+  background: var(--white); border-radius: 4px; overflow: hidden;
+  border: 1px solid var(--border); position: relative;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s, border-color 0.35s;
+  display: flex; flex-direction: column;
+}
+.goal-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(28,78,75,0.15);
+  border-color: rgba(196,154,74,0.4);
+}
+
+.goal-card-top {
+  height: 8px;
+}
+.goal-card:nth-child(1) .goal-card-top { background: linear-gradient(to right, #C49A4A, #E2C07A); }
+.goal-card:nth-child(2) .goal-card-top { background: linear-gradient(to right, #2A6E6A, #4AADA8); }
+.goal-card:nth-child(3) .goal-card-top { background: linear-gradient(to right, #6A4AC4, #A47AE2); }
+.goal-card:nth-child(4) .goal-card-top { background: linear-gradient(to right, #C46A4A, #E2A07A); }
+
+.goal-card-body { padding: 2.25rem 2.25rem 2.5rem; flex: 1; display: flex; flex-direction: column; }
+
+.goal-num-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.goal-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300;
+  line-height: 1; color: rgba(196,154,74,0.2); flex-shrink: 0;
+  transition: color 0.3s;
+}
+.goal-card:hover .goal-num { color: rgba(196,154,74,0.45); }
+.goal-icon-ring {
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; border: 1.5px solid var(--border);
+  background: var(--cream); transition: background 0.3s, border-color 0.3s;
+}
+.goal-card:hover .goal-icon-ring { background: var(--gold-pale); border-color: var(--gold); }
+
+.goal-tag {
+  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; display: block;
+}
+.goal-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
+  color: var(--teal-dk); line-height: 1.25; margin-bottom: 1rem;
+}
+.goal-desc {
+  font-size: 0.93rem; line-height: 1.85; color: var(--muted); flex: 1;
+}
+.goal-rule {
+  width: 32px; height: 1.5px; margin-top: 1.75rem;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+/* ── CLOSING ── */
+#closing {
+  background: linear-gradient(135deg, var(--teal-xdk) 0%, #163530 50%, #1A2A18 100%);
+  padding: 6rem 5%; text-align: center; position: relative; overflow: hidden;
+}
+.closing-arc {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(196,154,74,0.08);
+}
+.closing-arc-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.closing-arc-2 { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-color: rgba(196,154,74,0.05); }
+.closing-inner { position: relative; max-width: 780px; margin: 0 auto; }
+.closing-label {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.25rem; display: block;
+}
+.closing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 300; font-style: italic;
+  color: var(--white); line-height: 1.25; margin-bottom: 2rem;
+}
+.closing-divider { width: 48px; height: 1px; background: rgba(196,154,74,0.5); margin: 0 auto 2rem; }
+.closing-body { font-size: 0.97rem; line-height: 1.9; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+.closing-body + .closing-body { margin-bottom: 0; }
+.btn-gold {
+  display: inline-block; margin-top: 3rem;
+  padding: 1rem 2.8rem; background: var(--gold); color: #1A1A1A;
+  border-radius: 2px; text-decoration: none;
+  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(196,154,74,0.35); }
+
+/* ── FOOTER ── */
+footer {
+  background: #080F0F; padding: 2.5rem 5%;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  border-top: 1px solid rgba(196,154,74,0.12);
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--gold);
+}
+.footer-reg { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+.footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.in { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .goals-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  footer { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Abiding Hope Trust</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#" class="active">Future Goals</a></li>
+    <li><a href="#">Gallery</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Arcs -->
+  <div class="arc arc-1"></div>
+  <div class="arc arc-2"></div>
+  <div class="arc arc-3"></div>
+  <!-- Particles (injected by JS) -->
+
+  <p class="hero-eyebrow">Abiding Hope Trust · Looking Ahead</p>
+  <h1 class="hero-title">
+    <span>Our</span>
+    <span class="line-gold">Future Goals</span>
+    <span class="line-outline">& Aspirations</span>
+  </h1>
+  <p class="hero-subtitle">At Abiding Hope, we are committed to expanding our reach and impact to better serve those in need and foster a deeper sense of community. With a shared vision and a heart for compassion, we have set forth the following future goals.</p>
+
+  <div class="hero-scroll">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-inner">
+    <span class="section-label reveal">Our Commitment</span>
+    <h2 class="intro-title reveal">Expanding <em>Reach & Impact</em></h2>
+    <div class="divider-center reveal"></div>
+    <p class="intro-text reveal">At Abiding Hope, we are committed to expanding our reach and impact to better serve those in need and foster a deeper sense of community. With a shared vision and a heart for compassion, we have set forth the following future goals:</p>
+  </div>
+</section>
+
+<!-- GOALS GRID -->
+<section id="goals">
+  <div class="goals-inner">
+    <div class="goals-header">
+      <span class="section-label reveal">Four Pillars of Growth</span>
+      <h2 class="section-title reveal">Future <em>Goals</em></h2>
+      <div class="divider-center reveal"></div>
+    </div>
+    <div class="goals-grid">
+
+      <!-- Card 1 -->
+      <article class="goal-card reveal-left">
+        <div class="goal-card-top"></div>
+        <div class="goal-card-body">
+          <div class="goal-num-row">
+            <span class="goal-num">1</span>
+            <div class="goal-icon-ring">🏠</div>
+          </div>
+          <span class="goal-tag">Healthcare · Shelter</span>
+          <h3 class="goal-title">A Home for AIDS Children below 15 Years</h3>
+          <p class="goal-desc">We envision establishing a safe and nurturing home for children below the age of 15 who are affected by AIDS. This home will provide them with a loving environment, access to proper healthcare, nutritious meals, and educational opportunities, ensuring they receive the care and support they deserve.</p>
+          <div class="goal-rule"></div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="goal-card reveal-right">
+        <div class="goal-card-top"></div>
+        <div class="goal-card-body">
+          <div class="goal-num-row">
+            <span class="goal-num">2</span>
+            <div class="goal-icon-ring">🏥</div>
+          </div>
+          <span class="goal-tag">Healthcare · Access</span>
+          <h3 class="goal-title">Out-patient Mini Medical Clinic</h3>
+          <p class="goal-desc">Our goal is to establish an out-patient mini medical clinic that will offer accessible healthcare services to individuals in the community. This clinic will provide basic medical care, health check-ups, vaccinations, and preventive services, promoting overall well-being and addressing healthcare disparities.</p>
+          <div class="goal-rule"></div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="goal-card reveal-left">
+        <div class="goal-card-top"></div>
+        <div class="goal-card-body">
+          <div class="goal-num-row">
+            <span class="goal-num">3</span>
+            <div class="goal-icon-ring">🕊️</div>
+          </div>
+          <span class="goal-tag">Spiritual · Renewal</span>
+          <h3 class="goal-title">A Retreat Center</h3>
+          <p class="goal-desc">We aspire to create a serene retreat center where individuals can find solace, seek spiritual rejuvenation, and engage in personal growth. This center will offer a tranquil space for retreats, workshops, and spiritual reflection, providing a haven for individuals to reconnect with themselves and deepen their spiritual journey.</p>
+          <div class="goal-rule"></div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="goal-card reveal-right">
+        <div class="goal-card-top"></div>
+        <div class="goal-card-body">
+          <div class="goal-num-row">
+            <span class="goal-num">4</span>
+            <div class="goal-icon-ring">🚐</div>
+          </div>
+          <span class="goal-tag">Rural · Outreach</span>
+          <h3 class="goal-title">Mobile Medical Van for Villages</h3>
+          <p class="goal-desc">Recognizing the healthcare challenges faced by rural communities, our goal is to launch a mobile medical van program. This initiative will bring medical services directly to remote villages, offering health check-ups, consultations, and essential treatments, ensuring that even the most underserved populations receive the care they need.</p>
+          <div class="goal-rule"></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="closing-arc closing-arc-1"></div>
+  <div class="closing-arc closing-arc-2"></div>
+  <div class="closing-inner">
+    <span class="closing-label reveal">Together, We Can</span>
+    <h2 class="closing-title reveal">Building a Brighter Future,<br>One Life at a Time</h2>
+    <div class="closing-divider reveal"></div>
+    <p class="closing-body reveal">These future goals reflect our unwavering commitment to meeting the evolving needs of our community and extending our impact beyond the walls of our church. We believe that by working towards these aspirations, we can make a lasting difference in the lives of individuals, families, and communities.</p>
+    <p class="closing-body reveal">We are dedicated to seeking partnerships, securing resources, and engaging our congregation and volunteers to help us achieve these goals. Together, we can create a brighter future and continue spreading hope, compassion, and love to those who need it most.</p>
+    <p class="closing-body reveal">Join us on this journey of transformation and impact as we strive to make a positive difference in the lives of others. Together, we can build a stronger, more inclusive community where all individuals have the opportunity to thrive and experience the abundant blessings of life.</p>
+    <a href="#goals" class="btn-gold reveal">Explore Our Goals</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Abiding Hope Trust</div>
+    <div class="footer-reg" style="margin-top:0.3rem;">Reg. No. 52 of BK IV-2009 · Tax Exemption under Section 80G</div>
+  </div>
+  <div class="footer-copy">© 2024 Abiding Hope Trust. All rights reserved.</div>
+</footer>
+
+<script>
+  // Spawn floating particles in hero
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${40 + Math.random()*50}%;
+      animation-duration:${6 + Math.random()*8}s;
+      animation-delay:${Math.random()*6}s;
+    `;
+    hero.appendChild(p);
+  }
+
+  // Scroll reveal
+  const allReveal = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), idx * 80);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  allReveal.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
